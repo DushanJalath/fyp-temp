@@ -1,0 +1,55 @@
+# experiments/configs/proposed_gold_a3.yaml
+# ==========================================
+# Ablation A3: MMiTransformerV2 — TIL WITHOUT smoothness regularisation.
+# lambda_smooth=0.0 means the smoothness penalty is disabled.
+#
+# Best result achieved: MSE 2214.20 (Gold, -4.9% vs MM-iTransformer A2)
+# Checkpoint: experiments/checkpoints/mm_itransformer_v2_gold_a3_best.pt
+#
+# Compare with:
+#   A2 (baseline): experiments/configs/mm_itransformer.yaml
+#   A4 (smoothness): experiments/configs/proposed_gold.yaml
+
+experiment:
+  name: "mm_itransformer_v2_gold_a3"
+  run_name: "run_01"
+  seed: 42
+  description: "Ablation A3 — TIL without smoothness (lambda=0.0), Gold dataset"
+
+data:
+  dataset: "gold_price"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  history_len: 96
+  forecast_len: 12
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  d_model: 512
+  n_heads: 8
+  n_layers: 3
+  d_ff: 2048
+  dropout: 0.1
+  text_embed_dim: 768
+  til_hidden_dim: 512
+
+training:
+  loss: mse
+  epochs: 100
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  patience: 20
+  grad_clip: 1.0
+  lambda_smooth: 0.0        # A3: no smoothness regularisation
+
+checkpoints:
+  save_dir: "experiments/checkpoints"
+  save_best_only: true
+
+logging:
+  log_dir: "experiments/logs"
+  results_dir: "experiments/results"
+  log_every_n_epochs: 1

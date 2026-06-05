@@ -1,0 +1,35 @@
+experiment:
+  name: itransformer_baseline
+  run_name: run_01
+  seed: 42
+  description: Plain iTransformer — numerical time series only, no text
+data:
+  dataset: gold_price
+  raw_dir: data/raw
+  processed_dir: data/processed
+  history_len: 96
+  forecast_len: 12
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+model:
+  d_model: 512
+  n_heads: 8
+  n_layers: 3
+  d_ff: 2048
+  dropout: 0.1
+training:
+  loss: mse
+  epochs: 50
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  patience: 10
+  grad_clip: 1.0
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best_only: true
+logging:
+  log_dir: experiments/logs
+  results_dir: experiments/results
+  log_every_n_epochs: 1

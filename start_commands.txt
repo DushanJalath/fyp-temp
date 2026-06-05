@@ -1,0 +1,8 @@
+mlflow ui
+# → open http://localhost:5000
+
+# Train the MM-iTransformer baseline:
+python training/train.py --config experiments/configs/mm_itransformer.yaml
+
+# Train the plain iTransformer (no text) for comparison:
+python training/train.py --config experiments/configs/baseline.yaml

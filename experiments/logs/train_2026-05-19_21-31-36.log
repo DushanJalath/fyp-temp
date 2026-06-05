@@ -1,0 +1,30 @@
+[2026-05-19 21:31:36] [INFO] [train] Logger 'train' initialised. Log file: experiments/logs\train_2026-05-19_21-31-36.log
+[2026-05-19 21:31:36] [INFO] [train] [Config] Loaded: experiments/configs/proposed_forex.yaml
+[2026-05-19 21:31:36] [INFO] [train]          Experiment: mm_itransformer_v2_forex
+[2026-05-19 21:31:36] [INFO] [train]          Dataset: forex
+[2026-05-19 21:31:36] [INFO] [train] [Device] Using: cuda
+[2026-05-19 21:31:36] [INFO] [train]          GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+[2026-05-19 21:31:39] [INFO] [train] [Data] Loading: data/processed/forex_final.csv
+[2026-05-19 21:31:40] [INFO] [train] [Data] Loaded: 2347 rows | 2011-01-03 → 2019-12-31
+[2026-05-19 21:31:40] [INFO] [train] [Split] Total=2347 | Train=1642 | Val=352 | Test=353
+[2026-05-19 21:31:40] [INFO] [train]         Train: 2011-01-03 00:00:00 → 2017-04-18 00:00:00
+[2026-05-19 21:31:40] [INFO] [train]         Val  : 2017-04-19 00:00:00   → 2018-08-23 00:00:00
+[2026-05-19 21:31:40] [INFO] [train]         Test : 2018-08-24 00:00:00  → 2019-12-31 00:00:00
+[2026-05-19 21:31:40] [INFO] [train] [Dataset] Train samples: 1534
+[2026-05-19 21:31:40] [INFO] [train]           Val   samples: 244
+[2026-05-19 21:31:40] [INFO] [train]           Test  samples: 245
+[2026-05-19 21:31:40] [INFO] [train] [Loader] Batch size: 32 | Train batches: 48 | Val batches: 8
+[2026-05-19 21:31:52] [INFO] [train] [Build] Model: MMiTransformerV2 (proposed — with TIL)
+[2026-05-19 21:31:52] [INFO] [train] [Model] Total params    : 119,589,912
+[2026-05-19 21:31:52] [INFO] [train]         Trainable params: 10,107,672
+[2026-05-19 22:29:30] [INFO] [train] [Train] Finished. Best val_loss=0.271939 at epoch 45
+[2026-05-19 22:29:30] [INFO] [train] Running evaluation on test set...
+[2026-05-19 22:29:40] [INFO] [train] ==================================================
+[2026-05-19 22:29:40] [INFO] [train]   TEST SET RESULTS
+[2026-05-19 22:29:40] [INFO] [train] ==================================================
+[2026-05-19 22:29:40] [INFO] [train]   MSE  : 273.080963
+[2026-05-19 22:29:40] [INFO] [train]   MAE  : 9.362049
+[2026-05-19 22:29:40] [INFO] [train]   RMSE : 16.525162
+[2026-05-19 22:29:40] [INFO] [train]   MAPE : 21.6094%
+[2026-05-19 22:29:40] [INFO] [train] ==================================================
+[2026-05-19 22:29:46] [INFO] [train] [Plot] Saved: experiments/results/mm_itransformer_v2_forex_predictions.png

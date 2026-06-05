@@ -1,0 +1,100 @@
+[2026-06-03 11:45:10] [INFO] [trainer] Logger 'trainer' initialised. Log file: experiments/logs\trainer_2026-06-03_11-45-10.log
+[2026-06-03 11:45:31] [INFO] [trainer]   lambda_smooth : 0.0
+[2026-06-03 11:45:31] [INFO] [trainer] [Trainer] Initialised
+[2026-06-03 11:45:31] [INFO] [trainer]   Device    : cuda
+[2026-06-03 11:45:31] [INFO] [trainer]   use_text  : True
+[2026-06-03 11:45:31] [INFO] [trainer]   Loss      : mse
+[2026-06-03 11:45:31] [INFO] [trainer]   Epochs    : 100
+[2026-06-03 11:45:31] [INFO] [trainer]   Patience  : 20
+[2026-06-03 11:45:31] [INFO] [trainer] ============================================================
+[2026-06-03 11:45:31] [INFO] [trainer]   Training started
+[2026-06-03 11:45:31] [INFO] [trainer] ============================================================
+[2026-06-03 11:45:39] [INFO] [trainer] Epoch [001/100] | train_loss=0.004656 | val_loss=0.004415 | lr=1.00e-04 | grad_norm=0.0326 | time=8.9s
+[2026-06-03 11:45:41] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.004415 → checkpoint saved at epoch 1
+[2026-06-03 11:45:49] [INFO] [trainer] Epoch [002/100] | train_loss=0.003000 | val_loss=0.003724 | lr=1.00e-04 | grad_norm=0.0220 | time=8.0s
+[2026-06-03 11:45:50] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.003724 → checkpoint saved at epoch 2
+[2026-06-03 11:45:58] [INFO] [trainer] Epoch [003/100] | train_loss=0.002755 | val_loss=0.003258 | lr=1.00e-04 | grad_norm=0.0212 | time=8.3s
+[2026-06-03 11:46:00] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.003258 → checkpoint saved at epoch 3
+[2026-06-03 11:46:08] [INFO] [trainer] Epoch [004/100] | train_loss=0.002542 | val_loss=0.004019 | lr=1.00e-04 | grad_norm=0.0187 | time=8.2s
+[2026-06-03 11:46:08] [INFO] [trainer] [EarlyStopping] No improvement for 1/20 epochs (best=0.003258 at epoch 3)
+[2026-06-03 11:46:16] [INFO] [trainer] Epoch [005/100] | train_loss=0.002553 | val_loss=0.004798 | lr=1.00e-04 | grad_norm=0.0191 | time=8.1s
+[2026-06-03 11:46:16] [INFO] [trainer] [EarlyStopping] No improvement for 2/20 epochs (best=0.003258 at epoch 3)
+[2026-06-03 11:46:24] [INFO] [trainer] Epoch [006/100] | train_loss=0.002530 | val_loss=0.004363 | lr=1.00e-04 | grad_norm=0.0187 | time=7.8s
+[2026-06-03 11:46:24] [INFO] [trainer] [EarlyStopping] No improvement for 3/20 epochs (best=0.003258 at epoch 3)
+[2026-06-03 11:46:32] [INFO] [trainer] Epoch [007/100] | train_loss=0.002494 | val_loss=0.002876 | lr=1.00e-04 | grad_norm=0.0194 | time=7.9s
+[2026-06-03 11:46:33] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.002876 → checkpoint saved at epoch 7
+[2026-06-03 11:46:41] [INFO] [trainer] Epoch [008/100] | train_loss=0.002495 | val_loss=0.003496 | lr=1.00e-04 | grad_norm=0.0199 | time=7.9s
+[2026-06-03 11:46:41] [INFO] [trainer] [EarlyStopping] No improvement for 1/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:46:48] [INFO] [trainer] Epoch [009/100] | train_loss=0.002268 | val_loss=0.003434 | lr=1.00e-04 | grad_norm=0.0161 | time=7.3s
+[2026-06-03 11:46:49] [INFO] [trainer] [EarlyStopping] No improvement for 2/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:46:56] [INFO] [trainer] Epoch [010/100] | train_loss=0.002440 | val_loss=0.003388 | lr=1.00e-04 | grad_norm=0.0179 | time=8.0s
+[2026-06-03 11:46:57] [INFO] [trainer] [EarlyStopping] No improvement for 3/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:05] [INFO] [trainer] Epoch [011/100] | train_loss=0.002263 | val_loss=0.002969 | lr=1.00e-04 | grad_norm=0.0171 | time=8.2s
+[2026-06-03 11:47:05] [INFO] [trainer] [EarlyStopping] No improvement for 4/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:13] [INFO] [trainer] Epoch [012/100] | train_loss=0.002259 | val_loss=0.002956 | lr=1.00e-04 | grad_norm=0.0168 | time=7.9s
+[2026-06-03 11:47:13] [INFO] [trainer] [EarlyStopping] No improvement for 5/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:21] [INFO] [trainer] Epoch [013/100] | train_loss=0.002172 | val_loss=0.003140 | lr=1.00e-04 | grad_norm=0.0154 | time=8.8s
+[2026-06-03 11:47:21] [INFO] [trainer] [EarlyStopping] No improvement for 6/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:30] [INFO] [trainer] Epoch [014/100] | train_loss=0.002199 | val_loss=0.003837 | lr=1.00e-04 | grad_norm=0.0166 | time=8.9s
+[2026-06-03 11:47:30] [INFO] [trainer] [EarlyStopping] No improvement for 7/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:39] [INFO] [trainer] Epoch [015/100] | train_loss=0.002237 | val_loss=0.003968 | lr=1.00e-04 | grad_norm=0.0167 | time=8.3s
+[2026-06-03 11:47:39] [INFO] [trainer] [EarlyStopping] No improvement for 8/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:47] [INFO] [trainer] Epoch [016/100] | train_loss=0.002230 | val_loss=0.002989 | lr=1.00e-04 | grad_norm=0.0179 | time=8.6s
+[2026-06-03 11:47:47] [INFO] [trainer] [EarlyStopping] No improvement for 9/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:47:56] [INFO] [trainer] Epoch [017/100] | train_loss=0.002105 | val_loss=0.003262 | lr=1.00e-04 | grad_norm=0.0157 | time=8.4s
+[2026-06-03 11:47:56] [INFO] [trainer] [EarlyStopping] No improvement for 10/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:48:04] [INFO] [trainer] Epoch [018/100] | train_loss=0.002087 | val_loss=0.003243 | lr=5.00e-05 | grad_norm=0.0166 | time=8.4s
+[2026-06-03 11:48:04] [INFO] [trainer] [EarlyStopping] No improvement for 11/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:48:13] [INFO] [trainer] Epoch [019/100] | train_loss=0.002003 | val_loss=0.003550 | lr=5.00e-05 | grad_norm=0.0152 | time=8.6s
+[2026-06-03 11:48:13] [INFO] [trainer] [EarlyStopping] No improvement for 12/20 epochs (best=0.002876 at epoch 7)
+[2026-06-03 11:48:21] [INFO] [trainer] Epoch [020/100] | train_loss=0.001989 | val_loss=0.002769 | lr=5.00e-05 | grad_norm=0.0159 | time=8.3s
+[2026-06-03 11:48:22] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.002769 → checkpoint saved at epoch 20
+[2026-06-03 11:48:31] [INFO] [trainer] Epoch [021/100] | train_loss=0.001963 | val_loss=0.003684 | lr=5.00e-05 | grad_norm=0.0142 | time=8.9s
+[2026-06-03 11:48:31] [INFO] [trainer] [EarlyStopping] No improvement for 1/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:48:40] [INFO] [trainer] Epoch [022/100] | train_loss=0.001966 | val_loss=0.003233 | lr=5.00e-05 | grad_norm=0.0149 | time=8.4s
+[2026-06-03 11:48:40] [INFO] [trainer] [EarlyStopping] No improvement for 2/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:48:48] [INFO] [trainer] Epoch [023/100] | train_loss=0.001907 | val_loss=0.003576 | lr=5.00e-05 | grad_norm=0.0148 | time=8.4s
+[2026-06-03 11:48:48] [INFO] [trainer] [EarlyStopping] No improvement for 3/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:48:56] [INFO] [trainer] Epoch [024/100] | train_loss=0.001942 | val_loss=0.003482 | lr=5.00e-05 | grad_norm=0.0154 | time=8.2s
+[2026-06-03 11:48:56] [INFO] [trainer] [EarlyStopping] No improvement for 4/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:05] [INFO] [trainer] Epoch [025/100] | train_loss=0.001929 | val_loss=0.003268 | lr=5.00e-05 | grad_norm=0.0155 | time=8.6s
+[2026-06-03 11:49:05] [INFO] [trainer] [EarlyStopping] No improvement for 5/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:13] [INFO] [trainer] Epoch [026/100] | train_loss=0.001924 | val_loss=0.002951 | lr=5.00e-05 | grad_norm=0.0159 | time=8.4s
+[2026-06-03 11:49:13] [INFO] [trainer] [EarlyStopping] No improvement for 6/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:22] [INFO] [trainer] Epoch [027/100] | train_loss=0.001908 | val_loss=0.003519 | lr=5.00e-05 | grad_norm=0.0158 | time=8.5s
+[2026-06-03 11:49:22] [INFO] [trainer] [EarlyStopping] No improvement for 7/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:29] [INFO] [trainer] Epoch [028/100] | train_loss=0.001812 | val_loss=0.003669 | lr=5.00e-05 | grad_norm=0.0144 | time=7.2s
+[2026-06-03 11:49:29] [INFO] [trainer] [EarlyStopping] No improvement for 8/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:36] [INFO] [trainer] Epoch [029/100] | train_loss=0.001826 | val_loss=0.003312 | lr=5.00e-05 | grad_norm=0.0164 | time=7.2s
+[2026-06-03 11:49:36] [INFO] [trainer] [EarlyStopping] No improvement for 9/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:44] [INFO] [trainer] Epoch [030/100] | train_loss=0.001843 | val_loss=0.003459 | lr=5.00e-05 | grad_norm=0.0152 | time=7.4s
+[2026-06-03 11:49:44] [INFO] [trainer] [EarlyStopping] No improvement for 10/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:51] [INFO] [trainer] Epoch [031/100] | train_loss=0.001780 | val_loss=0.003589 | lr=2.50e-05 | grad_norm=0.0143 | time=7.4s
+[2026-06-03 11:49:51] [INFO] [trainer] [EarlyStopping] No improvement for 11/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:49:58] [INFO] [trainer] Epoch [032/100] | train_loss=0.001767 | val_loss=0.003442 | lr=2.50e-05 | grad_norm=0.0137 | time=7.2s
+[2026-06-03 11:49:58] [INFO] [trainer] [EarlyStopping] No improvement for 12/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:06] [INFO] [trainer] Epoch [033/100] | train_loss=0.001779 | val_loss=0.003728 | lr=2.50e-05 | grad_norm=0.0150 | time=7.4s
+[2026-06-03 11:50:06] [INFO] [trainer] [EarlyStopping] No improvement for 13/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:14] [INFO] [trainer] Epoch [034/100] | train_loss=0.001741 | val_loss=0.003379 | lr=2.50e-05 | grad_norm=0.0136 | time=7.9s
+[2026-06-03 11:50:14] [INFO] [trainer] [EarlyStopping] No improvement for 14/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:22] [INFO] [trainer] Epoch [035/100] | train_loss=0.001774 | val_loss=0.003558 | lr=2.50e-05 | grad_norm=0.0156 | time=8.6s
+[2026-06-03 11:50:22] [INFO] [trainer] [EarlyStopping] No improvement for 15/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:31] [INFO] [trainer] Epoch [036/100] | train_loss=0.001781 | val_loss=0.003589 | lr=2.50e-05 | grad_norm=0.0145 | time=8.5s
+[2026-06-03 11:50:31] [INFO] [trainer] [EarlyStopping] No improvement for 16/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:39] [INFO] [trainer] Epoch [037/100] | train_loss=0.001742 | val_loss=0.003532 | lr=2.50e-05 | grad_norm=0.0150 | time=8.0s
+[2026-06-03 11:50:39] [INFO] [trainer] [EarlyStopping] No improvement for 17/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:47] [INFO] [trainer] Epoch [038/100] | train_loss=0.001763 | val_loss=0.003561 | lr=2.50e-05 | grad_norm=0.0149 | time=8.1s
+[2026-06-03 11:50:47] [INFO] [trainer] [EarlyStopping] No improvement for 18/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:50:57] [INFO] [trainer] Epoch [039/100] | train_loss=0.001752 | val_loss=0.003588 | lr=2.50e-05 | grad_norm=0.0154 | time=10.0s
+[2026-06-03 11:50:57] [INFO] [trainer] [EarlyStopping] No improvement for 19/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:51:06] [INFO] [trainer] Epoch [040/100] | train_loss=0.001731 | val_loss=0.003418 | lr=2.50e-05 | grad_norm=0.0146 | time=8.7s
+[2026-06-03 11:51:06] [INFO] [trainer] [EarlyStopping] No improvement for 20/20 epochs (best=0.002769 at epoch 20)
+[2026-06-03 11:51:06] [INFO] [trainer] [EarlyStopping] Stopping early at epoch 40. Best val_loss=0.002769 at epoch 20
+[2026-06-03 11:51:06] [INFO] [trainer] Early stopping triggered at epoch 40.
+[2026-06-03 11:51:06] [INFO] [trainer] Restoring best model weights from checkpoint...
+[2026-06-03 11:51:07] [INFO] [trainer] [EarlyStopping] Best weights restored from: experiments/checkpoints\mm_itransformer_v2_gold_best.pt
+[2026-06-03 11:51:07] [INFO] [trainer] Best checkpoint logged to MLflow: experiments/checkpoints\mm_itransformer_v2_gold_best.pt
+[2026-06-03 11:51:07] [INFO] [trainer] ============================================================
+[2026-06-03 11:51:07] [INFO] [trainer]   Training complete.
+[2026-06-03 11:51:07] [INFO] [trainer]   Best val_loss : 0.002769 at epoch 20
+[2026-06-03 11:51:07] [INFO] [trainer] ============================================================

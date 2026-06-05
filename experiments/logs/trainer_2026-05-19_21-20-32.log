@@ -1,0 +1,118 @@
+[2026-05-19 21:20:32] [INFO] [trainer] Logger 'trainer' initialised. Log file: experiments/logs\trainer_2026-05-19_21-20-32.log
+[2026-05-19 21:20:53] [INFO] [trainer]   lambda_smooth : 0.01
+[2026-05-19 21:20:53] [INFO] [trainer] [Trainer] Initialised
+[2026-05-19 21:20:53] [INFO] [trainer]   Device    : cuda
+[2026-05-19 21:20:53] [INFO] [trainer]   use_text  : True
+[2026-05-19 21:20:53] [INFO] [trainer]   Loss      : mse
+[2026-05-19 21:20:53] [INFO] [trainer]   Epochs    : 50
+[2026-05-19 21:20:53] [INFO] [trainer]   Patience  : 10
+[2026-05-19 21:20:53] [INFO] [trainer] ============================================================
+[2026-05-19 21:20:53] [INFO] [trainer]   Training started
+[2026-05-19 21:20:53] [INFO] [trainer] ============================================================
+[2026-05-19 21:21:01] [INFO] [trainer] Epoch [001/50] | train_loss=0.370872 | val_loss=0.476312 | lr=1.00e-04 | grad_norm=0.0251 | time=8.3s
+[2026-05-19 21:21:04] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.476312 → checkpoint saved at epoch 1
+[2026-05-19 21:21:10] [INFO] [trainer] Epoch [002/50] | train_loss=0.362077 | val_loss=0.464185 | lr=1.00e-04 | grad_norm=0.0295 | time=6.2s
+[2026-05-19 21:21:13] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.464185 → checkpoint saved at epoch 2
+[2026-05-19 21:21:19] [INFO] [trainer] Epoch [003/50] | train_loss=0.350113 | val_loss=0.449423 | lr=1.00e-04 | grad_norm=0.0392 | time=6.2s
+[2026-05-19 21:21:21] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.449423 → checkpoint saved at epoch 3
+[2026-05-19 21:21:28] [INFO] [trainer] Epoch [004/50] | train_loss=0.343611 | val_loss=0.440752 | lr=1.00e-04 | grad_norm=0.0406 | time=6.1s
+[2026-05-19 21:21:30] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.440752 → checkpoint saved at epoch 4
+[2026-05-19 21:21:36] [INFO] [trainer] Epoch [005/50] | train_loss=0.337425 | val_loss=0.434317 | lr=1.00e-04 | grad_norm=0.0395 | time=6.2s
+[2026-05-19 21:21:39] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.434317 → checkpoint saved at epoch 5
+[2026-05-19 21:21:46] [INFO] [trainer] Epoch [006/50] | train_loss=0.334133 | val_loss=0.428764 | lr=1.00e-04 | grad_norm=0.0379 | time=6.4s
+[2026-05-19 21:21:48] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.428764 → checkpoint saved at epoch 6
+[2026-05-19 21:21:54] [INFO] [trainer] Epoch [007/50] | train_loss=0.329977 | val_loss=0.423739 | lr=1.00e-04 | grad_norm=0.0361 | time=6.3s
+[2026-05-19 21:21:57] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.423739 → checkpoint saved at epoch 7
+[2026-05-19 21:22:04] [INFO] [trainer] Epoch [008/50] | train_loss=0.325981 | val_loss=0.419263 | lr=1.00e-04 | grad_norm=0.0348 | time=6.4s
+[2026-05-19 21:22:06] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.419263 → checkpoint saved at epoch 8
+[2026-05-19 21:22:13] [INFO] [trainer] Epoch [009/50] | train_loss=0.323902 | val_loss=0.415184 | lr=1.00e-04 | grad_norm=0.0331 | time=6.3s
+[2026-05-19 21:22:15] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.415184 → checkpoint saved at epoch 9
+[2026-05-19 21:22:22] [INFO] [trainer] Epoch [010/50] | train_loss=0.321104 | val_loss=0.411515 | lr=1.00e-04 | grad_norm=0.0322 | time=6.3s
+[2026-05-19 21:22:24] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.411515 → checkpoint saved at epoch 10
+[2026-05-19 21:22:31] [INFO] [trainer] Epoch [011/50] | train_loss=0.317302 | val_loss=0.408251 | lr=1.00e-04 | grad_norm=0.0295 | time=6.5s
+[2026-05-19 21:22:33] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.408251 → checkpoint saved at epoch 11
+[2026-05-19 21:22:40] [INFO] [trainer] Epoch [012/50] | train_loss=0.314653 | val_loss=0.405309 | lr=1.00e-04 | grad_norm=0.0338 | time=6.5s
+[2026-05-19 21:22:43] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.405309 → checkpoint saved at epoch 12
+[2026-05-19 21:22:49] [INFO] [trainer] Epoch [013/50] | train_loss=0.314561 | val_loss=0.402730 | lr=1.00e-04 | grad_norm=0.0276 | time=6.4s
+[2026-05-19 21:22:52] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.402730 → checkpoint saved at epoch 13
+[2026-05-19 21:22:58] [INFO] [trainer] Epoch [014/50] | train_loss=0.311366 | val_loss=0.400473 | lr=1.00e-04 | grad_norm=0.0270 | time=6.5s
+[2026-05-19 21:23:01] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.400473 → checkpoint saved at epoch 14
+[2026-05-19 21:23:07] [INFO] [trainer] Epoch [015/50] | train_loss=0.310298 | val_loss=0.398450 | lr=1.00e-04 | grad_norm=0.0297 | time=6.7s
+[2026-05-19 21:23:10] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.398450 → checkpoint saved at epoch 15
+[2026-05-19 21:23:17] [INFO] [trainer] Epoch [016/50] | train_loss=0.308636 | val_loss=0.396728 | lr=1.00e-04 | grad_norm=0.0261 | time=6.5s
+[2026-05-19 21:23:19] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.396728 → checkpoint saved at epoch 16
+[2026-05-19 21:23:26] [INFO] [trainer] Epoch [017/50] | train_loss=0.307455 | val_loss=0.395252 | lr=1.00e-04 | grad_norm=0.0221 | time=6.5s
+[2026-05-19 21:23:28] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.395252 → checkpoint saved at epoch 17
+[2026-05-19 21:23:35] [INFO] [trainer] Epoch [018/50] | train_loss=0.305212 | val_loss=0.394021 | lr=1.00e-04 | grad_norm=0.0219 | time=6.6s
+[2026-05-19 21:23:38] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.394021 → checkpoint saved at epoch 18
+[2026-05-19 21:23:44] [INFO] [trainer] Epoch [019/50] | train_loss=0.305238 | val_loss=0.392960 | lr=1.00e-04 | grad_norm=0.0213 | time=6.3s
+[2026-05-19 21:23:46] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.392960 → checkpoint saved at epoch 19
+[2026-05-19 21:23:53] [INFO] [trainer] Epoch [020/50] | train_loss=0.303447 | val_loss=0.392069 | lr=1.00e-04 | grad_norm=0.0220 | time=6.4s
+[2026-05-19 21:23:55] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.392069 → checkpoint saved at epoch 20
+[2026-05-19 21:24:02] [INFO] [trainer] Epoch [021/50] | train_loss=0.303601 | val_loss=0.391341 | lr=1.00e-04 | grad_norm=0.0184 | time=6.6s
+[2026-05-19 21:24:05] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.391341 → checkpoint saved at epoch 21
+[2026-05-19 21:24:11] [INFO] [trainer] Epoch [022/50] | train_loss=0.303115 | val_loss=0.390716 | lr=1.00e-04 | grad_norm=0.0184 | time=6.6s
+[2026-05-19 21:24:14] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.390716 → checkpoint saved at epoch 22
+[2026-05-19 21:24:20] [INFO] [trainer] Epoch [023/50] | train_loss=0.301541 | val_loss=0.390225 | lr=1.00e-04 | grad_norm=0.0199 | time=6.2s
+[2026-05-19 21:24:23] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.390225 → checkpoint saved at epoch 23
+[2026-05-19 21:24:29] [INFO] [trainer] Epoch [024/50] | train_loss=0.301875 | val_loss=0.389789 | lr=1.00e-04 | grad_norm=0.0165 | time=6.5s
+[2026-05-19 21:24:32] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.389789 → checkpoint saved at epoch 24
+[2026-05-19 21:24:38] [INFO] [trainer] Epoch [025/50] | train_loss=0.301191 | val_loss=0.389216 | lr=1.00e-04 | grad_norm=0.0141 | time=6.2s
+[2026-05-19 21:24:40] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.389216 → checkpoint saved at epoch 25
+[2026-05-19 21:24:47] [INFO] [trainer] Epoch [026/50] | train_loss=0.300581 | val_loss=0.387544 | lr=1.00e-04 | grad_norm=0.0156 | time=6.3s
+[2026-05-19 21:24:49] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.387544 → checkpoint saved at epoch 26
+[2026-05-19 21:24:56] [INFO] [trainer] Epoch [027/50] | train_loss=0.299860 | val_loss=0.382436 | lr=1.00e-04 | grad_norm=0.0207 | time=6.4s
+[2026-05-19 21:24:58] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.382436 → checkpoint saved at epoch 27
+[2026-05-19 21:25:05] [INFO] [trainer] Epoch [028/50] | train_loss=0.294329 | val_loss=0.375223 | lr=1.00e-04 | grad_norm=0.0308 | time=6.5s
+[2026-05-19 21:25:07] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.375223 → checkpoint saved at epoch 28
+[2026-05-19 21:25:14] [INFO] [trainer] Epoch [029/50] | train_loss=0.290664 | val_loss=0.369924 | lr=1.00e-04 | grad_norm=0.0333 | time=6.6s
+[2026-05-19 21:25:17] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.369924 → checkpoint saved at epoch 29
+[2026-05-19 21:25:23] [INFO] [trainer] Epoch [030/50] | train_loss=0.286783 | val_loss=0.365797 | lr=1.00e-04 | grad_norm=0.0296 | time=6.8s
+[2026-05-19 21:25:26] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.365797 → checkpoint saved at epoch 30
+[2026-05-19 21:25:33] [INFO] [trainer] Epoch [031/50] | train_loss=0.284216 | val_loss=0.362562 | lr=1.00e-04 | grad_norm=0.0289 | time=6.5s
+[2026-05-19 21:25:35] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.362562 → checkpoint saved at epoch 31
+[2026-05-19 21:25:42] [INFO] [trainer] Epoch [032/50] | train_loss=0.282878 | val_loss=0.360136 | lr=1.00e-04 | grad_norm=0.0274 | time=6.6s
+[2026-05-19 21:25:45] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.360136 → checkpoint saved at epoch 32
+[2026-05-19 21:25:51] [INFO] [trainer] Epoch [033/50] | train_loss=0.280406 | val_loss=0.358007 | lr=1.00e-04 | grad_norm=0.0253 | time=6.7s
+[2026-05-19 21:25:54] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.358007 → checkpoint saved at epoch 33
+[2026-05-19 21:26:00] [INFO] [trainer] Epoch [034/50] | train_loss=0.279718 | val_loss=0.356419 | lr=1.00e-04 | grad_norm=0.0263 | time=6.6s
+[2026-05-19 21:26:03] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.356419 → checkpoint saved at epoch 34
+[2026-05-19 21:26:10] [INFO] [trainer] Epoch [035/50] | train_loss=0.277192 | val_loss=0.355058 | lr=1.00e-04 | grad_norm=0.0241 | time=6.6s
+[2026-05-19 21:26:12] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.355058 → checkpoint saved at epoch 35
+[2026-05-19 21:26:19] [INFO] [trainer] Epoch [036/50] | train_loss=0.276665 | val_loss=0.353932 | lr=1.00e-04 | grad_norm=0.0237 | time=6.6s
+[2026-05-19 21:26:21] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.353932 → checkpoint saved at epoch 36
+[2026-05-19 21:26:28] [INFO] [trainer] Epoch [037/50] | train_loss=0.275713 | val_loss=0.353070 | lr=1.00e-04 | grad_norm=0.0211 | time=6.6s
+[2026-05-19 21:26:31] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.353070 → checkpoint saved at epoch 37
+[2026-05-19 21:26:37] [INFO] [trainer] Epoch [038/50] | train_loss=0.275180 | val_loss=0.352395 | lr=1.00e-04 | grad_norm=0.0199 | time=6.3s
+[2026-05-19 21:26:39] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.352395 → checkpoint saved at epoch 38
+[2026-05-19 21:26:46] [INFO] [trainer] Epoch [039/50] | train_loss=0.275007 | val_loss=0.351810 | lr=1.00e-04 | grad_norm=0.0223 | time=6.4s
+[2026-05-19 21:26:48] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.351810 → checkpoint saved at epoch 39
+[2026-05-19 21:26:55] [INFO] [trainer] Epoch [040/50] | train_loss=0.274409 | val_loss=0.351326 | lr=1.00e-04 | grad_norm=0.0174 | time=6.7s
+[2026-05-19 21:26:58] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.351326 → checkpoint saved at epoch 40
+[2026-05-19 21:27:04] [INFO] [trainer] Epoch [041/50] | train_loss=0.273870 | val_loss=0.350952 | lr=1.00e-04 | grad_norm=0.0164 | time=6.6s
+[2026-05-19 21:27:07] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.350952 → checkpoint saved at epoch 41
+[2026-05-19 21:27:14] [INFO] [trainer] Epoch [042/50] | train_loss=0.272858 | val_loss=0.350705 | lr=1.00e-04 | grad_norm=0.0188 | time=6.8s
+[2026-05-19 21:27:16] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.350705 → checkpoint saved at epoch 42
+[2026-05-19 21:27:23] [INFO] [trainer] Epoch [043/50] | train_loss=0.272712 | val_loss=0.350371 | lr=1.00e-04 | grad_norm=0.0178 | time=6.7s
+[2026-05-19 21:27:26] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.350371 → checkpoint saved at epoch 43
+[2026-05-19 21:27:33] [INFO] [trainer] Epoch [044/50] | train_loss=0.271352 | val_loss=0.350223 | lr=1.00e-04 | grad_norm=0.0189 | time=6.9s
+[2026-05-19 21:27:35] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.350223 → checkpoint saved at epoch 44
+[2026-05-19 21:27:42] [INFO] [trainer] Epoch [045/50] | train_loss=0.271643 | val_loss=0.350046 | lr=1.00e-04 | grad_norm=0.0148 | time=6.6s
+[2026-05-19 21:27:45] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.350046 → checkpoint saved at epoch 45
+[2026-05-19 21:27:51] [INFO] [trainer] Epoch [046/50] | train_loss=0.270781 | val_loss=0.349809 | lr=1.00e-04 | grad_norm=0.0155 | time=6.6s
+[2026-05-19 21:27:54] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.349809 → checkpoint saved at epoch 46
+[2026-05-19 21:28:01] [INFO] [trainer] Epoch [047/50] | train_loss=0.272429 | val_loss=0.349339 | lr=1.00e-04 | grad_norm=0.0139 | time=6.9s
+[2026-05-19 21:28:03] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.349339 → checkpoint saved at epoch 47
+[2026-05-19 21:28:10] [INFO] [trainer] Epoch [048/50] | train_loss=0.270927 | val_loss=0.347999 | lr=1.00e-04 | grad_norm=0.0148 | time=6.7s
+[2026-05-19 21:28:13] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.347999 → checkpoint saved at epoch 48
+[2026-05-19 21:28:20] [INFO] [trainer] Epoch [049/50] | train_loss=0.269597 | val_loss=0.346752 | lr=1.00e-04 | grad_norm=0.0157 | time=6.8s
+[2026-05-19 21:28:22] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.346752 → checkpoint saved at epoch 49
+[2026-05-19 21:28:29] [INFO] [trainer] Epoch [050/50] | train_loss=0.270029 | val_loss=0.341276 | lr=1.00e-04 | grad_norm=0.0187 | time=6.5s
+[2026-05-19 21:28:31] [INFO] [trainer] [EarlyStopping] val_loss improved to 0.341276 → checkpoint saved at epoch 50
+[2026-05-19 21:28:31] [INFO] [trainer] Restoring best model weights from checkpoint...
+[2026-05-19 21:28:32] [INFO] [trainer] [EarlyStopping] Best weights restored from: experiments/checkpoints\mm_itransformer_v2_gold_best.pt
+[2026-05-19 21:28:33] [INFO] [trainer] Best checkpoint logged to MLflow: experiments/checkpoints\mm_itransformer_v2_gold_best.pt
+[2026-05-19 21:28:33] [INFO] [trainer] ============================================================
+[2026-05-19 21:28:33] [INFO] [trainer]   Training complete.
+[2026-05-19 21:28:33] [INFO] [trainer]   Best val_loss : 0.341276 at epoch 50
+[2026-05-19 21:28:33] [INFO] [trainer] ============================================================

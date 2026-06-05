@@ -1,0 +1,30 @@
+[2026-04-28 23:06:13] [INFO] [train] Logger 'train' initialised. Log file: experiments/logs\train_2026-04-28_23-06-13.log
+[2026-04-28 23:06:13] [INFO] [train] [Config] Loaded: experiments/configs/baseline.yaml
+[2026-04-28 23:06:13] [INFO] [train]          Experiment: itransformer_baseline
+[2026-04-28 23:06:13] [INFO] [train]          Dataset: gold_price
+[2026-04-28 23:06:13] [INFO] [train] [Device] Using: cuda
+[2026-04-28 23:06:13] [INFO] [train]          GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+[2026-04-28 23:06:16] [INFO] [train] [Data] Loading: data/processed/gold_final.csv
+[2026-04-28 23:06:16] [INFO] [train] [Data] Loaded: 1279 rows | 2019-01-02 → 2023-12-01
+[2026-04-28 23:06:16] [INFO] [train] [Split] Total=1279 | Train=895 | Val=192 | Test=192
+[2026-04-28 23:06:16] [INFO] [train]         Train: 2019-01-02 00:00:00 → 2022-06-20 00:00:00
+[2026-04-28 23:06:16] [INFO] [train]         Val  : 2022-06-21 00:00:00   → 2023-03-10 00:00:00
+[2026-04-28 23:06:16] [INFO] [train]         Test : 2023-03-13 00:00:00  → 2023-12-01 00:00:00
+[2026-04-28 23:06:16] [INFO] [train] [Dataset] Train samples: 787
+[2026-04-28 23:06:16] [INFO] [train]           Val   samples: 84
+[2026-04-28 23:06:16] [INFO] [train]           Test  samples: 84
+[2026-04-28 23:06:16] [INFO] [train] [Loader] Batch size: 32 | Train batches: 25 | Val batches: 3
+[2026-04-28 23:06:16] [INFO] [train] [Build] Model: iTransformer (no text)
+[2026-04-28 23:06:17] [INFO] [train] [Model] Total params    : 9,513,996
+[2026-04-28 23:06:17] [INFO] [train]         Trainable params: 9,513,996
+[2026-04-28 23:07:08] [INFO] [train] [Train] Finished. Best val_loss=0.002558 at epoch 20
+[2026-04-28 23:07:08] [INFO] [train] Running evaluation on test set...
+[2026-04-28 23:07:08] [INFO] [train] ==================================================
+[2026-04-28 23:07:08] [INFO] [train]   TEST SET RESULTS
+[2026-04-28 23:07:08] [INFO] [train] ==================================================
+[2026-04-28 23:07:08] [INFO] [train]   MSE  : 2391.524414
+[2026-04-28 23:07:08] [INFO] [train]   MAE  : 40.087692
+[2026-04-28 23:07:08] [INFO] [train]   RMSE : 48.903215
+[2026-04-28 23:07:08] [INFO] [train]   MAPE : 2.0655%
+[2026-04-28 23:07:08] [INFO] [train] ==================================================
+[2026-04-28 23:07:13] [INFO] [train] [Plot] Saved: experiments/results/itransformer_baseline_predictions.png

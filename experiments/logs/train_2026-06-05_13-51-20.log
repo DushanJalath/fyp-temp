@@ -1,0 +1,30 @@
+[2026-06-05 13:51:20] [INFO] [train] Logger 'train' initialised. Log file: experiments/logs\train_2026-06-05_13-51-20.log
+[2026-06-05 13:51:20] [INFO] [train] [Config] Loaded: experiments/configs/proposed_gold.yaml
+[2026-06-05 13:51:20] [INFO] [train]          Experiment: mm_itransformer_v2_gold
+[2026-06-05 13:51:20] [INFO] [train]          Dataset: gold_price
+[2026-06-05 13:51:20] [INFO] [train] [Device] Using: cuda
+[2026-06-05 13:51:20] [INFO] [train]          GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+[2026-06-05 13:51:22] [INFO] [train] [Data] Loading: data/processed/gold_final.csv
+[2026-06-05 13:51:22] [INFO] [train] [Data] Loaded: 1279 rows | 2019-01-02 → 2023-12-01
+[2026-06-05 13:51:22] [INFO] [train] [Split] Total=1279 | Train=895 | Val=192 | Test=192
+[2026-06-05 13:51:22] [INFO] [train]         Train: 2019-01-02 00:00:00 → 2022-06-20 00:00:00
+[2026-06-05 13:51:22] [INFO] [train]         Val  : 2022-06-21 00:00:00   → 2023-03-10 00:00:00
+[2026-06-05 13:51:22] [INFO] [train]         Test : 2023-03-13 00:00:00  → 2023-12-01 00:00:00
+[2026-06-05 13:51:22] [INFO] [train] [Dataset] Train samples: 787
+[2026-06-05 13:51:22] [INFO] [train]           Val   samples: 84
+[2026-06-05 13:51:22] [INFO] [train]           Test  samples: 84
+[2026-06-05 13:51:22] [INFO] [train] [Loader] Batch size: 32 | Train batches: 25 | Val batches: 3
+[2026-06-05 13:51:27] [INFO] [train] [Build] Model: MMiTransformerV2 (proposed — with TIL)
+[2026-06-05 13:51:27] [INFO] [train] [Model] Total params    : 120,061,989
+[2026-06-05 13:51:27] [INFO] [train]         Trainable params: 10,579,749
+[2026-06-05 13:55:11] [INFO] [train] [Train] Finished. Best val_loss=0.002624 at epoch 18
+[2026-06-05 13:55:11] [INFO] [train] Running evaluation on test set...
+[2026-06-05 13:55:12] [INFO] [train] ==================================================
+[2026-06-05 13:55:12] [INFO] [train]   TEST SET RESULTS
+[2026-06-05 13:55:12] [INFO] [train] ==================================================
+[2026-06-05 13:55:12] [INFO] [train]   MSE  : 2481.145752
+[2026-06-05 13:55:12] [INFO] [train]   MAE  : 41.284241
+[2026-06-05 13:55:12] [INFO] [train]   RMSE : 49.811101
+[2026-06-05 13:55:12] [INFO] [train]   MAPE : 2.1259%
+[2026-06-05 13:55:12] [INFO] [train] ==================================================
+[2026-06-05 13:55:13] [INFO] [train] [Plot] Saved: experiments/results/mm_itransformer_v2_gold_predictions.png

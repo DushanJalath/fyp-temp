@@ -1,0 +1,51 @@
+# ============================================================
+# experiments/configs/mm_itransformer.yaml
+# ============================================================
+# Configuration for the MM-iTransformer baseline model.
+# All hyperparameters are defined here — never hardcoded in model files.
+#
+# Every value here will be logged to MLflow automatically,
+# so you can always trace which config produced which result.
+# ============================================================
+
+experiment:
+  name: "mm_itransformer_baseline"   # MLflow experiment name
+  run_name: "run_01"                  # MLflow run name (change per run)
+  seed: 42                            # Random seed for reproducibility
+  description: "Baseline MM-iTransformer with fixed temporal alignment"
+
+data:
+  dataset: "gold_price"               # Options: "gold_price", "forex"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  history_len: 96                     # L: historical window length (days)
+  forecast_len: 12                    # H: forecast horizon (days)
+  train_ratio: 0.7                    # 70% of data for training
+  val_ratio: 0.15                     # 15% for validation
+  test_ratio: 0.15                    # 15% for testing
+
+model:
+  d_model: 512                        # Embedding dimension in Transformer
+  n_heads: 8                          # Number of attention heads
+  n_layers: 3                         # Number of Transformer encoder layers
+  d_ff: 2048                          # Feed-forward network hidden dimension
+  dropout: 0.1                        # Dropout rate (regularisation)
+  text_embed_dim: 768                 # FinBERT output dimension ([CLS] token)
+
+training:
+  loss: mse
+  epochs: 50                          # Maximum training epochs
+  batch_size: 32                      # Samples per gradient update
+  lr: 0.0001                          # Learning rate for Adam optimiser
+  weight_decay: 0.0001                # L2 regularisation strength
+  patience: 10                        # Early stopping patience (epochs)
+  grad_clip: 1.0                      # Gradient clipping max norm
+
+checkpoints:
+  save_dir: "experiments/checkpoints"
+  save_best_only: true                # Only save when val loss improves
+
+logging:
+  log_dir: "experiments/logs"
+  results_dir: "experiments/results"
+  log_every_n_epochs: 1              # Log metrics to MLflow every N epochs

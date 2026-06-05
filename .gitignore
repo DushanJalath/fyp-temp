@@ -1,0 +1,4 @@
+# Remove the large files from git tracking (keeps files locally)
+experiments/checkpoints/
+mlruns/
+*.pt

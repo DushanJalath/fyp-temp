@@ -1,0 +1,11 @@
+[2026-05-19 20:49:42] [INFO] [trainer] Logger 'trainer' initialised. Log file: experiments/logs\trainer_2026-05-19_20-49-42.log
+[2026-05-19 20:50:07] [INFO] [trainer]   lambda_smooth : 0.01
+[2026-05-19 20:50:07] [INFO] [trainer] [Trainer] Initialised
+[2026-05-19 20:50:07] [INFO] [trainer]   Device    : cuda
+[2026-05-19 20:50:07] [INFO] [trainer]   use_text  : True
+[2026-05-19 20:50:07] [INFO] [trainer]   Loss      : mse
+[2026-05-19 20:50:07] [INFO] [trainer]   Epochs    : 50
+[2026-05-19 20:50:07] [INFO] [trainer]   Patience  : 10
+[2026-05-19 20:50:07] [INFO] [trainer] ============================================================
+[2026-05-19 20:50:07] [INFO] [trainer]   Training started
+[2026-05-19 20:50:07] [INFO] [trainer] ============================================================

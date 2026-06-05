@@ -1,0 +1,6 @@
+[2026-06-03 12:01:09] [INFO] [mlflow_setup] Logger 'mlflow_setup' initialised. Log file: experiments/logs\mlflow_setup_2026-06-03_12-01-09.log
+[2026-06-03 12:01:11] [INFO] [mlflow_setup] MLflow tracking URI set to: ./mlruns
+[2026-06-03 12:01:11] [INFO] [mlflow_setup] MLflow experiment: 'mm_itransformer_v2_gold'
+[2026-06-03 12:01:14] [INFO] [mlflow_setup] MLflow run started | run_id: 488309e1b3a3441fb1d6d3d8451dd369 | run_name: run_01
+[2026-06-03 12:01:14] [INFO] [mlflow_setup] Logged 32 hyperparameters to MLflow.
+[2026-06-03 12:04:30] [INFO] [mlflow_setup] MLflow run ended successfully.
