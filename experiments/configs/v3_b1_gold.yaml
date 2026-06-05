@@ -1,0 +1,55 @@
+# experiments/configs/v3_b1_gold.yaml
+# =====================================
+# Experiment B1: TemporalDecayLearner (3 structured params: onset, peak, decay)
+# Hypothesis: fewer degrees of freedom → better generalisation on 787 training samples.
+# Baseline for comparison: A3 (MSE 2214.20)
+
+experiment:
+  name: "v3_b1_gold"
+  run_name: "run_01"
+  seed: 42
+  description: "B1 — TemporalDecayLearner (3 params), Gold"
+
+data:
+  dataset: "gold_price"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  history_len: 96
+  forecast_len: 12
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  use_text_window: false
+
+model:
+  d_model: 512
+  n_heads: 8
+  n_layers: 3
+  d_ff: 2048
+  dropout: 0.1
+  text_embed_dim: 768
+  til_hidden_dim: 128       # smaller: TDL only needs 3 output params
+  n_vars: 1
+  til_type: "decay"         # B1: TemporalDecayLearner
+  fusion_type: "linear"
+  use_revin: false
+
+training:
+  loss: mse
+  epochs: 100
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  patience: 20
+  grad_clip: 1.0
+  lambda_smooth: 0.0
+  lambda_contrastive: 0.0
+
+checkpoints:
+  save_dir: "experiments/checkpoints"
+  save_best_only: true
+
+logging:
+  log_dir: "experiments/logs"
+  results_dir: "experiments/results"
+  log_every_n_epochs: 1

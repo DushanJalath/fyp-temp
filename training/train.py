@@ -38,14 +38,47 @@ def temporal_split(df:pd.DataFrame, train_ratio:float, val_ratio: float):
  
 def build_model(cfg, device:str):
     from types import SimpleNamespace
-    
+
     exp_name = cfg.experiment.name.lower()
-    exp_name = cfg.experiment.name.lower()
- 
-    if 'v2' in exp_name or 'proposed' in exp_name or 'til' in exp_name:
+
+    if 'v3' in exp_name:
+        # ── V3: configurable improvements (B1 / C1 / F3) ─────────────────
+        from models.proposed.mm_itransformer_v3 import MMiTransformerV3
+
+        model_cfg = SimpleNamespace(
+            seq_len        = cfg.data.history_len,
+            pred_len       = cfg.data.forecast_len,
+            d_model        = cfg.model.d_model,
+            n_heads        = cfg.model.n_heads,
+            e_layers       = cfg.model.n_layers,
+            d_ff           = cfg.model.d_ff,
+            dropout        = cfg.model.dropout,
+            activation     = 'gelu',
+            embed          = 'timeF',
+            freq           = 'd',
+            factor         = 1,
+            text_embed_dim = getattr(cfg.model, 'text_embed_dim', 768),
+            til_hidden_dim = getattr(cfg.model, 'til_hidden_dim', 256),
+            n_vars         = getattr(cfg.model, 'n_vars', 1),
+            til_type       = getattr(cfg.model, 'til_type', 'learned'),
+            fusion_type    = getattr(cfg.model, 'fusion_type', 'linear'),
+            use_revin      = getattr(cfg.model, 'use_revin', False),
+            finbert_model  = 'ProsusAI/finbert',
+            device         = device,
+        )
+
+        model    = MMiTransformerV3(model_cfg)
+        use_text = True
+        logger.info(f"[Build] Model: MMiTransformerV3  "
+                    f"til={model_cfg.til_type}  "
+                    f"fusion={model_cfg.fusion_type}  "
+                    f"revin={model_cfg.use_revin}")
+        return model.to(device), use_text
+
+    elif 'v2' in exp_name or 'proposed' in exp_name or 'til' in exp_name:
         # ── Proposed Model: MM-iTransformerV2 with TIL ────────────────────
         from models.proposed.mm_itransformer_v2 import MMiTransformerV2
- 
+
         model_cfg = SimpleNamespace(
             seq_len        = cfg.data.history_len,
             pred_len       = cfg.data.forecast_len,
@@ -63,12 +96,12 @@ def build_model(cfg, device:str):
             finbert_model  = 'ProsusAI/finbert',
             device         = device,
         )
- 
+
         model    = MMiTransformerV2(model_cfg)
         use_text = True
         logger.info("[Build] Model: MMiTransformerV2 (proposed — with TIL)")
         return model.to(device), use_text
- 
+
     elif 'mm' in exp_name:
         from models.baseline.mm_itransformer.model import MMiTrasnformer
         
@@ -289,28 +322,31 @@ def main():
         val_ratio=cfg.data.val_ratio,
     )
  
+    use_text_window = getattr(cfg.data, 'use_text_window', False)
+    logger.info(f"[Data] use_text_window: {use_text_window}")
+
     train_dataset = TimeSeriesTextDataset(
         df=train_df,
         seq_len=cfg.data.history_len,
         pred_len=cfg.data.forecast_len,
-        scaler=None,           # None = fit a new scaler on this data
-        use_text_window=False, # use single-day text (matches paper)
+        scaler=None,
+        use_text_window=use_text_window,
     )
- 
+
     val_dataset = TimeSeriesTextDataset(
         df=val_df,
         seq_len=cfg.data.history_len,
         pred_len=cfg.data.forecast_len,
-        scaler=train_dataset.scaler,  # reuse TRAINING scaler — no leakage
-        use_text_window=False,
+        scaler=train_dataset.scaler,
+        use_text_window=use_text_window,
     )
- 
+
     test_dataset = TimeSeriesTextDataset(
         df=test_df,
         seq_len=cfg.data.history_len,
         pred_len=cfg.data.forecast_len,
-        scaler=train_dataset.scaler,  # reuse TRAINING scaler — no leakage
-        use_text_window=False,
+        scaler=train_dataset.scaler,
+        use_text_window=use_text_window,
     )
  
     logger.info(f"[Dataset] Train samples: {len(train_dataset)}")
@@ -390,12 +426,51 @@ def main():
     # Log test metrics to MLflow
     mlflow.log_metrics(metrics)
 
+    # ── Save results to JSON (for easy experiment tracking) ────────────────
+    import json
+    results_record = {
+        'experiment': cfg.experiment.name,
+        'dataset':    cfg.data.dataset,
+        'metrics':    metrics,
+        'best_val_loss': history['best_val_loss'],
+        'best_epoch':    history['best_epoch'],
+        'config': {
+            'd_model':        cfg.model.d_model,
+            'n_heads':        cfg.model.n_heads,
+            'n_layers':       cfg.model.n_layers,
+            'history_len':    cfg.data.history_len,
+            'forecast_len':   cfg.data.forecast_len,
+            'use_text_window': getattr(cfg.data, 'use_text_window', False),
+            'til_type':       getattr(cfg.model, 'til_type', 'learned'),
+            'fusion_type':    getattr(cfg.model, 'fusion_type', 'linear'),
+            'use_revin':      getattr(cfg.model, 'use_revin', False),
+            'lambda_smooth':  getattr(cfg.training, 'lambda_smooth', 0.0),
+            'lambda_contrastive': getattr(cfg.training, 'lambda_contrastive', 0.0),
+        },
+    }
+    json_path = f"experiments/results/{cfg.experiment.name}_results.json"
+    with open(json_path, 'w') as f:
+        json.dump(results_record, f, indent=2)
+    logger.info(f"[Results] Saved: {json_path}")
+    mlflow.log_artifact(json_path)
+
+    # ── Print clean summary block ──────────────────────────────────────────
+    logger.info("=" * 50)
+    logger.info(f"  EXPERIMENT : {cfg.experiment.name}")
+    logger.info(f"  DATASET    : {cfg.data.dataset}")
+    logger.info("  TEST RESULTS:")
+    logger.info(f"    MSE  : {metrics['test_MSE']:.6f}")
+    logger.info(f"    MAE  : {metrics['test_MAE']:.6f}")
+    logger.info(f"    RMSE : {metrics['test_RMSE']:.6f}")
+    logger.info(f"    MAPE : {metrics['test_MAPE']:.4f}%")
+    logger.info("=" * 50)
+
     # ── Plot real vs predicted ─────────────────────────────────────────────
     plot_path = plot_predictions(preds_inv, trues_inv, cfg, var_idx=0)
     mlflow.log_artifact(plot_path)
-    
+
     end_run()
- 
+
     return model, history, test_dataset
  
 if __name__ == '__main__':

@@ -127,9 +127,12 @@ class Trainer:
             verbose = True
         )
         
-        self.grad_clip = getattr(cfg.training, 'grad_clip', 1.0)
-        self.lambda_smooth = getattr(cfg.training, 'lambda_smooth', 0.0)
-        logger.info(f"  lambda_smooth : {self.lambda_smooth}")
+        self.grad_clip          = getattr(cfg.training, 'grad_clip', 1.0)
+        self.lambda_smooth      = getattr(cfg.training, 'lambda_smooth', 0.0)
+        self.lambda_contrastive = getattr(cfg.training, 'lambda_contrastive', 0.0)
+        self.contrastive_margin = getattr(cfg.training, 'contrastive_margin', 0.5)
+        logger.info(f"  lambda_smooth      : {self.lambda_smooth}")
+        logger.info(f"  lambda_contrastive : {self.lambda_contrastive}")
 
         logger.info(f"[Trainer] Initialised")
         logger.info(f"  Device    : {device}")
@@ -205,28 +208,44 @@ class Trainer:
         from models.proposed.influence_module import compute_smoothness_loss
 
         self.model.train()
-        total_loss   = 0.0
-        total_gnorm  = 0.0
-        total_smooth = 0.0
-        n_batches    = len(self.train_loader)
+        total_loss        = 0.0
+        total_gnorm       = 0.0
+        total_smooth      = 0.0
+        total_contrastive = 0.0
+        n_batches         = len(self.train_loader)
 
         for batch_idx, batch in enumerate(self.train_loader):
             self.optimizer.zero_grad(set_to_none=True)
 
-            # _forward_pass now returns (pred, influence_weights)
             pred, influence_weights = self._forward_pass(batch)
             true = batch['y'].to(self.device)
 
-            # Primary MSE loss
             mse_loss = self.criterion(pred, true)
+            loss     = mse_loss
 
-            # Smoothness regularisation (only for proposed model)
+            # Smoothness regularisation (B1/V2/V3)
             if influence_weights is not None and self.lambda_smooth > 0:
                 smooth_loss   = compute_smoothness_loss(influence_weights)
-                loss          = mse_loss + self.lambda_smooth * smooth_loss
+                loss          = loss + self.lambda_smooth * smooth_loss
                 total_smooth += smooth_loss.item()
-            else:
-                loss = mse_loss
+
+            # E1: Contrastive TIL loss — push news vs no-news profiles apart
+            if influence_weights is not None and self.lambda_contrastive > 0:
+                texts        = batch['text']
+                news_mask    = torch.tensor(
+                    [t.strip().lower() != 'no news' for t in texts],
+                    dtype=torch.bool, device=self.device
+                )
+                no_news_mask = ~news_mask
+
+                if news_mask.any() and no_news_mask.any():
+                    mean_news    = influence_weights[news_mask].mean(0)
+                    mean_no_news = influence_weights[no_news_mask].mean(0)
+                    dist         = torch.norm(mean_news - mean_no_news, p=2)
+                    # Penalise only when profiles are too similar (margin hinge)
+                    contrastive_loss   = torch.clamp(self.contrastive_margin - dist, min=0)
+                    loss               = loss + self.lambda_contrastive * contrastive_loss
+                    total_contrastive += contrastive_loss.item()
 
             loss.backward()
             grad_norm = clip_gradients(self.model, max_norm=self.grad_clip)
@@ -235,8 +254,12 @@ class Trainer:
             total_loss  += mse_loss.item()
             total_gnorm += grad_norm
 
-        avg_smooth = total_smooth / n_batches
-        return total_loss / n_batches, total_gnorm / n_batches, avg_smooth
+        return (
+            total_loss        / n_batches,
+            total_gnorm       / n_batches,
+            total_smooth      / n_batches,
+            total_contrastive / n_batches,
+        )
 
     
     def _val_epoch(self) -> float:
@@ -268,7 +291,7 @@ class Trainer:
  
             epoch_start = time.time()
  
-            train_loss, grad_norm, smooth_loss = self._train_epoch()
+            train_loss, grad_norm, smooth_loss, contrastive_loss = self._train_epoch()
  
             val_loss = self._val_epoch()
  
@@ -298,7 +321,8 @@ class Trainer:
                     'val_loss':           val_loss,
                     'learning_rate':      current_lr,
                     'grad_norm':          grad_norm,
-                    'smoothness_loss':    smooth_loss,   # ADD THIS
+                    'smoothness_loss':    smooth_loss,
+                    'contrastive_loss':   contrastive_loss,
                     'epoch_time_seconds': epoch_time,
                 },
                 step=epoch,
