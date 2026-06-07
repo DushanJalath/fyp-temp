@@ -1,15 +1,16 @@
 # experiments/configs/v3_best_gold.yaml
 # =====================================
-# Experiment BEST: Stack the most promising improvements.
-# Will be updated after individual experiments confirm which ones help.
-# Initial combination: B1 + F3 + E1 (safest, most regularising improvements).
+# Experiment BEST: Softer E1 contrastive constraint.
+# After individual experiments (B1, F3, C1, A1, E1) all performed worse than
+# A3, the most principled final attempt is E1 with a much lower lambda (0.01)
+# so the contrastive signal guides TIL without crowding out the MSE objective.
 # Baseline for comparison: A3 (MSE 2214.20)
 
 experiment:
   name: "v3_best_gold"
   run_name: "run_01"
   seed: 42
-  description: "BEST combination — B1 + F3 + E1, Gold"
+  description: "BEST — soft E1 contrastive (lambda=0.01), Gold"
 
 data:
   dataset: "gold_price"
@@ -29,11 +30,11 @@ model:
   d_ff: 2048
   dropout: 0.1
   text_embed_dim: 768
-  til_hidden_dim: 128       # B1: TDL hidden dim
+  til_hidden_dim: 512
   n_vars: 1
-  til_type: "decay"         # B1
+  til_type: "learned"       # A3 backbone — no B1/F3
   fusion_type: "linear"
-  use_revin: true           # F3
+  use_revin: false
 
 training:
   loss: mse
@@ -44,7 +45,7 @@ training:
   patience: 20
   grad_clip: 1.0
   lambda_smooth: 0.0
-  lambda_contrastive: 0.1   # E1
+  lambda_contrastive: 0.01  # soft E1: 10x lower than original
   contrastive_margin: 0.5
 
 checkpoints:

@@ -1,0 +1,25 @@
+{
+  "experiment": "v3_best_gold",
+  "dataset": "gold_price",
+  "metrics": {
+    "test_MSE": 2426.917724609375,
+    "test_MAE": 40.44383239746094,
+    "test_RMSE": 49.26375670418746,
+    "test_MAPE": 2.0818980410695076
+  },
+  "best_val_loss": 0.0026773668359965086,
+  "best_epoch": 18,
+  "config": {
+    "d_model": 512,
+    "n_heads": 8,
+    "n_layers": 3,
+    "history_len": 96,
+    "forecast_len": 12,
+    "use_text_window": false,
+    "til_type": "learned",
+    "fusion_type": "linear",
+    "use_revin": false,
+    "lambda_smooth": 0.0,
+    "lambda_contrastive": 0.01
+  }
+}
