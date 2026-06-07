@@ -1,0 +1,16 @@
+{
+  "experiment": "v3_ensemble_gold",
+  "dataset": "gold_price",
+  "n_members": 3,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "metrics": {
+    "test_MSE": 2311.139892578125,
+    "test_MAE": 39.14663314819336,
+    "test_RMSE": 48.074316350605805,
+    "test_MAPE": 2.018405869603157
+  }
+}

@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 from omegaconf import DictConfig
 
 from training.loss import get_loss
-from training.optimizer import get_optimizer,get_scheduler,clip_gradients
+from training.optimizer import get_optimizer, get_differential_lr_optimizer, get_scheduler, clip_gradients
 from utils.logger import get_logger
 
 logger = get_logger("trainer",log_dir = "experiments/logs")
@@ -102,14 +102,24 @@ class Trainer:
         self.cfg= cfg
         self.use_text = use_text
         
-        loss_name = getattr(cfg.training,'loss','mse')
+        loss_name = getattr(cfg.training, 'loss', 'mse')
         self.criterion = get_loss(loss_name).to(device)
-        
-        self.optimizer = get_optimizer(
-            model,
-            lr=cfg.training.lr,
-            weight_decay=cfg.training.weight_decay,
-        )
+
+        # Differential LR when FinBERT layers are partially unfrozen
+        finbert_lr = getattr(cfg.training, 'finbert_lr', 0.0)
+        if finbert_lr > 0:
+            self.optimizer = get_differential_lr_optimizer(
+                model,
+                lr=cfg.training.lr,
+                finbert_lr=finbert_lr,
+                weight_decay=cfg.training.weight_decay,
+            )
+        else:
+            self.optimizer = get_optimizer(
+                model,
+                lr=cfg.training.lr,
+                weight_decay=cfg.training.weight_decay,
+            )
         
         self.scheduler = get_scheduler(
             self.optimizer,
@@ -131,8 +141,10 @@ class Trainer:
         self.lambda_smooth      = getattr(cfg.training, 'lambda_smooth', 0.0)
         self.lambda_contrastive = getattr(cfg.training, 'lambda_contrastive', 0.0)
         self.contrastive_margin = getattr(cfg.training, 'contrastive_margin', 0.5)
+        self.noise_sigma        = getattr(cfg.training, 'noise_sigma', 0.0)
         logger.info(f"  lambda_smooth      : {self.lambda_smooth}")
         logger.info(f"  lambda_contrastive : {self.lambda_contrastive}")
+        logger.info(f"  noise_sigma        : {self.noise_sigma}")
 
         logger.info(f"[Trainer] Initialised")
         logger.info(f"  Device    : {device}")
@@ -217,7 +229,13 @@ class Trainer:
         for batch_idx, batch in enumerate(self.train_loader):
             self.optimizer.zero_grad(set_to_none=True)
 
-            pred, influence_weights = self._forward_pass(batch)
+            # Gaussian noise augmentation (training only, noise_sigma=0 disables it)
+            if self.noise_sigma > 0:
+                noisy_batch = dict(batch)
+                noisy_batch['x'] = batch['x'] + torch.randn_like(batch['x']) * self.noise_sigma
+                pred, influence_weights = self._forward_pass(noisy_batch)
+            else:
+                pred, influence_weights = self._forward_pass(batch)
             true = batch['y'].to(self.device)
 
             mse_loss = self.criterion(pred, true)

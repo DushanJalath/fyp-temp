@@ -65,11 +65,13 @@ class MMiTransformerV3(nn.Module):
             configs.dropout,
         )
 
-        # ── Text encoder (FinBERT, frozen) ─────────────────────────────────
+        # ── Text encoder (FinBERT, optionally partially unfrozen) ──────────
+        unfreeze_n = getattr(configs, 'unfreeze_finbert_layers', 0)
         self.text_encoder = FinBERTEncoder(
             model_name=getattr(configs, 'finbert_model', 'ProsusAI/finbert'),
             device=getattr(configs, 'device', 'cpu'),
             freeze=True,
+            unfreeze_last_n_layers=unfreeze_n,
         )
 
         # ── B1: TIL module ─────────────────────────────────────────────────
@@ -150,13 +152,14 @@ class MMiTransformerV3(nn.Module):
 
         total     = sum(p.numel() for p in self.parameters())
         trainable = sum(p.numel() for p in self.parameters() if p.requires_grad)
+        finbert_status = f"last {unfreeze_n} layers unfrozen" if unfreeze_n > 0 else "frozen"
         print(f"[MMiTransformerV3] Initialised.")
         print(f"  til_type={self.til_type}  fusion_type={self.fusion_type}  "
               f"use_revin={self.use_revin}")
         print(f"  seq_len={configs.seq_len} | pred_len={configs.pred_len} | "
               f"d_model={configs.d_model}")
         print(f"  Total params     : {total:,}")
-        print(f"  Trainable params : {trainable:,}  (FinBERT frozen)")
+        print(f"  Trainable params : {trainable:,}  (FinBERT {finbert_status})")
 
     # ─────────────────────────────────────────────────────────────────────────
 
