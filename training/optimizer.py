@@ -43,6 +43,37 @@ def get_scheduler(
  
     return scheduler
 
+def get_differential_lr_optimizer(
+    model: torch.nn.Module,
+    lr: float = 1e-4,
+    finbert_lr: float = 1e-5,
+    weight_decay: float = 1e-4,
+) -> torch.optim.Optimizer:
+    finbert_params, other_params = [], []
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        if 'text_encoder' in name:
+            finbert_params.append(param)
+        else:
+            other_params.append(param)
+
+    print(f"[Optimizer] Differential Adam | main_lr={lr} | finbert_lr={finbert_lr} | "
+          f"weight_decay={weight_decay}")
+    print(f"            Trainable: main={sum(p.numel() for p in other_params):,}  "
+          f"finbert={sum(p.numel() for p in finbert_params):,}")
+
+    return optim.Adam(
+        [
+            {'params': other_params,   'lr': lr},
+            {'params': finbert_params, 'lr': finbert_lr},
+        ],
+        weight_decay=weight_decay,
+        betas=(0.9, 0.999),
+        eps=1e-9,
+    )
+
+
 def clip_gradients(
     model: torch.nn.Module,
     max_norm: float=1.0

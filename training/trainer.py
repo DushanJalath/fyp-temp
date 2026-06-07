@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 from omegaconf import DictConfig
 
 from training.loss import get_loss
-from training.optimizer import get_optimizer,get_scheduler,clip_gradients
+from training.optimizer import get_optimizer, get_differential_lr_optimizer, get_scheduler, clip_gradients
 from utils.logger import get_logger
 
 logger = get_logger("trainer",log_dir = "experiments/logs")
@@ -104,12 +104,21 @@ class Trainer:
         
         loss_name = getattr(cfg.training,'loss','mse')
         self.criterion = get_loss(loss_name).to(device)
-        
-        self.optimizer = get_optimizer(
-            model,
-            lr=cfg.training.lr,
-            weight_decay=cfg.training.weight_decay,
-        )
+
+        finbert_lr = getattr(cfg.training, 'finbert_lr', 0.0)
+        if finbert_lr > 0:
+            self.optimizer = get_differential_lr_optimizer(
+                model,
+                lr=cfg.training.lr,
+                finbert_lr=finbert_lr,
+                weight_decay=cfg.training.weight_decay,
+            )
+        else:
+            self.optimizer = get_optimizer(
+                model,
+                lr=cfg.training.lr,
+                weight_decay=cfg.training.weight_decay,
+            )
         
         self.scheduler = get_scheduler(
             self.optimizer,

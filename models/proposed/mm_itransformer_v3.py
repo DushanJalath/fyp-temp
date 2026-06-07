@@ -65,11 +65,12 @@ class MMiTransformerV3(nn.Module):
             configs.dropout,
         )
 
-        # ── Text encoder (FinBERT, frozen) ─────────────────────────────────
+        # ── Text encoder (FinBERT, optionally partially unfrozen) ──────────
         self.text_encoder = FinBERTEncoder(
             model_name=getattr(configs, 'finbert_model', 'ProsusAI/finbert'),
             device=getattr(configs, 'device', 'cpu'),
             freeze=True,
+            unfreeze_last_n_layers=getattr(configs, 'unfreeze_finbert_layers', 0),
         )
 
         # ── B1: TIL module ─────────────────────────────────────────────────

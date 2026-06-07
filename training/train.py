@@ -62,9 +62,10 @@ def build_model(cfg, device:str):
             n_vars         = getattr(cfg.model, 'n_vars', 1),
             til_type       = getattr(cfg.model, 'til_type', 'learned'),
             fusion_type    = getattr(cfg.model, 'fusion_type', 'linear'),
-            use_revin      = getattr(cfg.model, 'use_revin', False),
-            finbert_model  = 'ProsusAI/finbert',
-            device         = device,
+            use_revin               = getattr(cfg.model, 'use_revin', False),
+            unfreeze_finbert_layers = getattr(cfg.model, 'unfreeze_finbert_layers', 0),
+            finbert_model           = 'ProsusAI/finbert',
+            device                  = device,
         )
 
         model    = MMiTransformerV3(model_cfg)
