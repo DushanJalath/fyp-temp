@@ -1,0 +1,44 @@
+checkpoints:
+  save_best_only: true
+  save_dir: experiments/checkpoints
+data:
+  dataset: gold_price
+  forecast_len: 12
+  history_len: 96
+  processed_dir: data/processed
+  raw_dir: data/raw
+  test_ratio: 0.15
+  train_ratio: 0.7
+  use_text_window: false
+  val_ratio: 0.15
+experiment:
+  description: 'HP trial 28: lr=0.0001 dropout=0.05 wd=0.0001 d_ff=1024 bs=32'
+  name: v3_hp_trial_028
+  run_name: hp_trial
+  seed: 42
+logging:
+  log_dir: experiments/logs
+  log_every_n_epochs: 5
+  results_dir: experiments/results
+model:
+  d_ff: 1024
+  d_model: 512
+  dropout: 0.05
+  fusion_type: linear
+  n_heads: 8
+  n_layers: 3
+  n_vars: 1
+  text_embed_dim: 768
+  til_hidden_dim: 512
+  til_type: learned
+  use_revin: false
+training:
+  batch_size: 32
+  epochs: 100
+  grad_clip: 1.0
+  lambda_contrastive: 0.0
+  lambda_smooth: 0.0
+  loss: mse
+  lr: 0.0001
+  patience: 15
+  weight_decay: 0.0001

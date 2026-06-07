@@ -1,0 +1,25 @@
+{
+  "experiment": "v3_hp_trial_023",
+  "dataset": "gold_price",
+  "metrics": {
+    "test_MSE": 2341.92822265625,
+    "test_MAE": 39.48893356323242,
+    "test_RMSE": 48.39347293443869,
+    "test_MAPE": 2.035774290561676
+  },
+  "best_val_loss": 0.002628558228025213,
+  "best_epoch": 18,
+  "config": {
+    "d_model": 512,
+    "n_heads": 8,
+    "n_layers": 3,
+    "history_len": 96,
+    "forecast_len": 12,
+    "use_text_window": false,
+    "til_type": "learned",
+    "fusion_type": "linear",
+    "use_revin": false,
+    "lambda_smooth": 0.0,
+    "lambda_contrastive": 0.0
+  }
+}
